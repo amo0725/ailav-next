@@ -2,6 +2,7 @@ import { cacheLife, cacheTag } from 'next/cache';
 import { getContentRepository } from './blob-repo';
 import type { Content } from './types';
 import { SEED_CONTENT } from './seed';
+import { withCurrentDescription } from '@/lib/seo/site-description';
 
 export const CONTENT_TAG = 'ailav-content';
 
@@ -25,7 +26,7 @@ export async function getContent(): Promise<Content> {
     return SEED_CONTENT;
   }
   try {
-    return await getContentRepository().read();
+    return withCurrentDescription(await getContentRepository().read());
   } catch {
     return SEED_CONTENT;
   }

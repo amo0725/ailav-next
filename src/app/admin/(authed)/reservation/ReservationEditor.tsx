@@ -5,6 +5,7 @@ import { updateRestaurant } from '@/app/actions/content';
 import Field from '@/components/admin/Field';
 import SaveBar from '@/components/admin/SaveBar';
 import { useEditorForm } from '@/components/admin/useEditorForm';
+import { isReadableBlock } from '@/lib/seo/opening-hours';
 import { useBeforeUnload } from '@/lib/hooks/useBeforeUnload';
 
 type HoursKey = 'mainCourse' | 'tasting' | 'wineBar';
@@ -97,7 +98,7 @@ export default function ReservationEditor({ initial }: { initial: Restaurant }) 
                 onChange={(e) => patchHours(key, { label: e.target.value })}
               />
             </Field>
-            <Field label="日期" hint="如：週五、週六">
+            <Field label="日期" hint="如：週五、週六，或 週五至週日">
               <input
                 type="text"
                 value={value.hours[key].days}
@@ -105,7 +106,14 @@ export default function ReservationEditor({ initial }: { initial: Restaurant }) 
               />
             </Field>
           </div>
-          <Field label="時段" hint="如：18:30 – 01:00">
+          <Field
+            label="時段"
+            hint={
+              isReadableBlock(value.hours[key])
+                ? '如：18:30 – 01:00。Google 搜尋的營業時間也會用這裡的設定。'
+                : '⚠ 看不懂這組日期或時段，Google 會暫時收不到營業時間。請照「週五、週六」與「18:30 – 01:00」的格式填寫，補充說明請寫在備註。'
+            }
+          >
             <input
               type="text"
               value={value.hours[key].time}

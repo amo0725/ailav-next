@@ -1,4 +1,5 @@
 import type { Content } from './types';
+import { DEFAULT_SITE_DESCRIPTION } from '@/lib/seo/site-description';
 
 export const SEED_CONTENT: Content = {
   version: 'seed',
@@ -6,8 +7,7 @@ export const SEED_CONTENT: Content = {
     name: 'AILAV',
     tagline: 'Aile · Il a · Voyage',
     subtitle: "A Migratory Chef's Journey of Flavor & Love",
-    description:
-      "AILAV — Pronounced as 'I Love'. 候鳥的歸徑，跨越日、法、台的風味旅程。高雄精緻餐飲。",
+    description: DEFAULT_SITE_DESCRIPTION,
     social: {
       instagram: 'https://www.instagram.com/ailav_kaohsiung/',
       facebook: '',
