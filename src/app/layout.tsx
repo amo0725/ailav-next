@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { Cormorant_Garamond, Inter, Noto_Serif_TC } from 'next/font/google';
 import { getContent } from '@/lib/content';
-import type { Chef, MenuCard, MenuItem } from '@/lib/content/types';
+import type { Chef, Hours, MenuCard, MenuItem } from '@/lib/content/types';
 import { SITE_URL } from '@/lib/constants';
+import { buildOpeningHours } from '@/lib/seo/opening-hours';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -33,75 +34,79 @@ const inter = Inter({
 
 /* ── SEO Metadata ── */
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: 'AILAV — 高雄精緻餐廳 | 台法日融合當代料理',
-    template: '%s | AILAV',
-  },
-  description:
-    "AILAV — 高雄三民區精緻餐廳，主廚廖冠宇（Ryo Liao）與黃恆毅（Henry Huang）以橫跨日、法、台的技術詮釋當代料理。品味套餐 NT$990／位、深夜 Wine Bar 單點。Pronounced as 'I Love'。",
-  keywords: [
-    'AILAV',
-    '高雄餐廳',
-    '高雄精緻餐廳',
-    '高雄三民區餐廳',
-    '台法日融合',
-    '當代料理',
-    '高雄米其林推薦',
-    '精緻餐飲',
-    'fine dining',
-    'Kaohsiung',
-    'Asian fusion',
-  ],
-  authors: [{ name: 'AILAV' }],
-  creator: 'AILAV',
-  openGraph: {
-    type: 'website',
-    locale: 'zh_TW',
-    url: SITE_URL,
-    siteName: 'AILAV',
-    title: 'AILAV — 高雄精緻餐廳 | 台法日融合當代料理',
-    description: '高雄三民區精緻餐飲，融合台、法、日風味的當代料理體驗。Aile · Il a · Voyage.',
-    images: [
-      {
-        url: '/images/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'AILAV — 高雄精緻餐廳',
-      },
+// The description comes from the admin (網站資訊 → SEO 描述). getContent()
+// is cached, so every page stays static and refreshes when the shop saves.
+export async function generateMetadata(): Promise<Metadata> {
+  const { description } = (await getContent()).site;
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: 'AILAV — 高雄精緻餐廳 | 台法日融合當代料理',
+      template: '%s | AILAV',
+    },
+    description,
+    keywords: [
+      'AILAV',
+      '高雄餐廳',
+      '高雄精緻餐廳',
+      '高雄三民區餐廳',
+      '台法日融合',
+      '當代料理',
+      '高雄米其林推薦',
+      '精緻餐飲',
+      'fine dining',
+      'Kaohsiung',
+      'Asian fusion',
     ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'AILAV — 高雄精緻餐廳 | 台法日融合當代料理',
-    description: '高雄三民區精緻餐飲，融合台、法、日風味的當代料理體驗。',
-    images: ['/images/og-image.jpg'],
-  },
-  alternates: {
-    canonical: '/',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  manifest: '/manifest.json',
-  icons: {
-    icon: [
-      { url: '/favicon.ico', sizes: 'any', rel: 'icon' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
-    ],
-    shortcut: '/favicon.ico',
-    apple: '/apple-icon.png',
-  },
-  other: {
-    'apple-mobile-web-app-capable': 'yes',
-    'apple-mobile-web-app-status-bar-style': 'default',
-    'apple-mobile-web-app-title': 'AILAV',
-  },
-};
+    authors: [{ name: 'AILAV' }],
+    creator: 'AILAV',
+    openGraph: {
+      type: 'website',
+      locale: 'zh_TW',
+      url: SITE_URL,
+      siteName: 'AILAV',
+      title: 'AILAV — 高雄精緻餐廳 | 台法日融合當代料理',
+      description,
+      images: [
+        {
+          url: '/images/og-image.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'AILAV — 高雄精緻餐廳',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'AILAV — 高雄精緻餐廳 | 台法日融合當代料理',
+      description,
+      images: ['/images/og-image.jpg'],
+    },
+    alternates: {
+      canonical: '/',
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+    manifest: '/manifest.json',
+    icons: {
+      icon: [
+        { url: '/favicon.ico', sizes: 'any', rel: 'icon' },
+        { url: '/icon.svg', type: 'image/svg+xml' },
+        { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+        { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+      ],
+      shortcut: '/favicon.ico',
+      apple: '/apple-icon.png',
+    },
+    other: {
+      'apple-mobile-web-app-capable': 'yes',
+      'apple-mobile-web-app-status-bar-style': 'default',
+      'apple-mobile-web-app-title': 'AILAV',
+    },
+  };
+}
 
 /* ── JSON-LD Structured Data ── */
 // Parse a Taiwan postal address like "807 高雄市三民區民壯路 39 號" into
@@ -208,8 +213,10 @@ function buildJsonLd(
   telephone: string | undefined,
   chefs: Chef[],
   address: string,
-  geo: { lat: number; lng: number }
+  geo: { lat: number; lng: number },
+  hours: Hours
 ) {
+  const openingHours = buildOpeningHours(hours);
   const parsed = parseTwAddress(address);
   return {
     '@context': 'https://schema.org',
@@ -246,20 +253,9 @@ function buildJsonLd(
       '精緻餐飲',
       '當代料理',
     ],
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Friday', 'Saturday', 'Sunday'],
-        opens: '12:00',
-        closes: '15:00',
-      },
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        opens: '18:30',
-        closes: '22:30',
-      },
-    ],
+    // Straight from the admin's opening hours; left out if they can't be
+    // read, because wrong hours are worse than none.
+    ...(openingHours ? { openingHoursSpecification: openingHours } : {}),
     sameAs: [social.instagram, social.facebook].filter(Boolean),
     // Surface chef personal brand searches (e.g. 「Ryo Liao 主廚」).
     // schema.org Restaurant.employee accepts Person[].
@@ -282,6 +278,7 @@ export default async function RootLayout({
     content.chefs,
     content.restaurant.address,
     { lat: content.restaurant.lat, lng: content.restaurant.lng },
+    content.restaurant.hours,
   );
   // Escape `<` so admin-supplied content (menu names, dish titles) cannot
   // break out of the inline <script> tag with `</script><script>…`.

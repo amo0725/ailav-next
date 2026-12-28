@@ -17,15 +17,7 @@ export default function SiteEditor({ initial }: { initial: Site }) {
   return (
     <form onSubmit={onSubmit}>
       <div className="adm-card">
-        <Field label="品牌名稱" htmlFor="name" hint="出現在標題、Header、Footer">
-          <input
-            id="name"
-            type="text"
-            value={value.name}
-            onChange={(e) => update((v) => ({ ...v, name: e.target.value }))}
-          />
-        </Field>
-        <Field label="主標語" htmlFor="tagline" hint="如：Aile · Il a · Voyage">
+        <Field label="主標語" htmlFor="tagline" hint="顯示在頁面最下方，如：Aile · Il a · Voyage">
           <input
             id="tagline"
             type="text"
@@ -33,15 +25,7 @@ export default function SiteEditor({ initial }: { initial: Site }) {
             onChange={(e) => update((v) => ({ ...v, tagline: e.target.value }))}
           />
         </Field>
-        <Field label="副標語" htmlFor="subtitle">
-          <input
-            id="subtitle"
-            type="text"
-            value={value.subtitle}
-            onChange={(e) => update((v) => ({ ...v, subtitle: e.target.value }))}
-          />
-        </Field>
-        <Field label="SEO 描述" htmlFor="desc" hint="搜尋引擎與社群分享時顯示的摘要">
+        <Field label="SEO 描述" htmlFor="desc" hint="首頁在搜尋結果與社群分享時顯示的摘要，太長會被截斷。菜單頁有自己的描述，不受影響。">
           <textarea
             id="desc"
             value={value.description}

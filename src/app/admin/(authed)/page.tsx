@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 const SECTIONS = [
-  { href: '/admin/site', title: '網站資訊', hint: '站名、標語、SEO 描述' },
+  { href: '/admin/site', title: '網站資訊', hint: '主標語、SEO 描述、社群連結' },
   { href: '/admin/hero', title: 'Hero', hint: '首屏主圖與散圖' },
   { href: '/admin/concept', title: '理念', hint: '品牌故事段落與圖片' },
   { href: '/admin/chefs', title: '主廚', hint: '主廚列表、多張圖片、生平、獎項' },

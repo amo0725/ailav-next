@@ -9,7 +9,7 @@ export default function SitePage() {
       <div className="adm-head">
         <p className="adm-crumb">Content · Site</p>
         <h1 className="adm-title">網站資訊</h1>
-        <p className="adm-subtitle">品牌名稱、標語、SEO 描述。這些文字會出現在頁面 Footer、Meta 標籤與搜尋結果。</p>
+        <p className="adm-subtitle">主標語、SEO 描述與社群連結。</p>
       </div>
       <Suspense fallback={<EditorSkeleton />}>
         <SiteEditorLoader />
